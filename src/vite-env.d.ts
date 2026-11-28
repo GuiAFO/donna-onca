@@ -8,3 +8,7 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+// id único gerado a cada build (ver vite.config.ts) — usado para detectar
+// quando o aparelho está rodando uma versão antiga em cache.
+declare const __BUILD_ID__: string
