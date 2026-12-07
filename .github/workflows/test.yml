@@ -1,0 +1,27 @@
+name: Testes
+
+# Roda a checagem de tipos e a suíte de testes em cada PR e a cada push no main.
+# Não precisa dos secrets do build (VITE_*): tsc e vitest não dependem deles —
+# só o "vite build" do deploy precisa. Assim um teste quebrado barra o merge.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Checagem de tipos
+        run: npx tsc --noEmit
+      - name: Testes
+        run: npm test
